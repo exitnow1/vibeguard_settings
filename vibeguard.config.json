@@ -1,0 +1,190 @@
+{
+  "enabled": true,
+  "debug": false,
+  "placeholder_prefix": "__VG_",
+  "session": {
+    "ttl": "1h",
+    "max_mappings": 100000
+  },
+  "patterns": {
+    "keywords": [],
+    "regex": [
+      {
+        "pattern": "(ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,255}",
+        "category": "GITHUB_TOKEN"
+      },
+      {
+        "pattern": "github_pat_[A-Za-z0-9_]{20,255}",
+        "category": "GITHUB_FINE_GRAINED_PAT"
+      },
+      {
+        "pattern": "AIza[A-Za-z0-9_-]{30,50}",
+        "category": "GOOGLE_API_KEY"
+      },
+      {
+        "pattern": "nvapi-[A-Za-z0-9_-]{20,255}",
+        "category": "NVIDIA_API_KEY"
+      },
+      {
+        "pattern": "sk-proj-[A-Za-z0-9_-]{20,255}",
+        "category": "OPENAI_PROJECT_KEY"
+      },
+      {
+        "pattern": "sk-svcacct-[A-Za-z0-9_-]{20,255}",
+        "category": "OPENAI_SERVICE_ACCOUNT_KEY"
+      },
+      {
+        "pattern": "sk-admin-[A-Za-z0-9_-]{20,255}",
+        "category": "OPENAI_ADMIN_KEY"
+      },
+      {
+        "pattern": "sk-[A-Za-z0-9_-]{20,255}",
+        "category": "SK_STYLE_API_KEY"
+      },
+      {
+        "pattern": "hf_[A-Za-z0-9]{20,255}",
+        "category": "HUGGINGFACE_TOKEN"
+      },
+      {
+        "pattern": "(?:glpat|gloas|gldt|glrt|glrtr|glcbt|glptt|glft|glimt|glagent|glwt)-[A-Za-z0-9_-]{10,255}",
+        "category": "GITLAB_TOKEN"
+      },
+      {
+        "pattern": "npm_[A-Za-z0-9]{20,255}",
+        "category": "NPM_TOKEN"
+      },
+      {
+        "pattern": "(?:AKIA|ASIA)[0-9A-Z]{16}",
+        "category": "AWS_ACCESS_KEY_ID"
+      },
+      {
+        "pattern": "xox[baprs]-[A-Za-z0-9-]{10,255}",
+        "category": "SLACK_TOKEN"
+      },
+      {
+        "pattern": "(?:sk|rk)_(?:live|test)_[A-Za-z0-9]{16,255}",
+        "category": "STRIPE_SECRET"
+      },
+      {
+        "pattern": "eyJ[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{8,}",
+        "category": "JWT_TOKEN"
+      },
+      {
+        "pattern": "(?:Bearer|bearer)[ ]+[A-Za-z0-9._~+/-]{20,}=*",
+        "category": "BEARER_TOKEN"
+      },
+      {
+        "pattern": "-----BEGIN (?:RSA |EC |DSA |OPENSSH )?PRIVATE KEY-----[\\s\\S]*?-----END (?:RSA |EC |DSA |OPENSSH )?PRIVATE KEY-----",
+        "category": "PRIVATE_KEY"
+      },
+      {
+        "pattern": "(?<!\\d)\\d{6}[- ]?[1-8]\\d{6}(?!\\d)",
+        "category": "KOREAN_RRN"
+      },
+      {
+        "pattern": "(?<!\\d)(?:\\+?82[\\s.()-]*(?:0[\\s.()-]*)?|0)10[\\s.()-]*\\d{3,4}[\\s.()-]*\\d{4}(?!\\d)",
+        "category": "KOREAN_MOBILE"
+      },
+      {
+        "pattern": "\"(?:access|access_token)\"\\s*:\\s*\"[^\"\\r\\n]{20,}\"",
+        "flags": "i",
+        "category": "OAUTH_ACCESS_FIELD"
+      },
+      {
+        "pattern": "\"(?:refresh|refresh_token)\"\\s*:\\s*\"[^\"\\r\\n]{20,}\"",
+        "flags": "i",
+        "category": "OAUTH_REFRESH_FIELD"
+      },
+      {
+        "pattern": "\"(?:accountId|account_id)\"\\s*:\\s*\"[^\"\\r\\n]{3,}\"",
+        "flags": "i",
+        "category": "ACCOUNT_ID_FIELD"
+      },
+      {
+        "pattern": "(?:OPENAI_API_KEY|DEEPSEEK_API_KEY|NVIDIA_API_KEY|NGC_API_KEY|GOOGLE_API_KEY|GEMINI_API_KEY|GITHUB_TOKEN|GH_TOKEN|HF_TOKEN|HUGGINGFACEHUB_API_TOKEN|NPM_TOKEN)\\s*[=:]\\s*[\"']?[^\\s\"']{12,}",
+        "flags": "i",
+        "category": "SECRET_ENV_ASSIGNMENT"
+      },
+      {
+        "pattern": "AWS_SECRET_ACCESS_KEY\\s*[=:]\\s*[\"']?[A-Za-z0-9/+=]{32,}",
+        "flags": "i",
+        "category": "AWS_SECRET_ACCESS_KEY"
+      },
+      {
+        "pattern": "AWS_SESSION_TOKEN\\s*[=:]\\s*[\"']?[^\\s\"']{20,}",
+        "flags": "i",
+        "category": "AWS_SESSION_TOKEN"
+      },
+      {
+        "pattern": "(?:password|passwd|pwd|client_secret)\\s*[=:]\\s*[\"'][^\"'\\r\\n]{8,}[\"']",
+        "flags": "i",
+        "category": "PASSWORD_FIELD"
+      },
+      {
+        "pattern": "(?:postgres(?:ql)?|mysql|mongodb(?:\\+srv)?|redis):\\/\\/[^:\\s/]+:[^@\\s/]+@[^\\s]+",
+        "flags": "i",
+        "category": "DATABASE_CREDENTIAL_URL"
+      },
+      {
+        "pattern": "AQ\\.[A-Za-z0-9._~+/=-]{20,300}",
+        "category": "GEMINI_AUTH_KEY"
+      },
+      {
+        "pattern": "AIza[A-Za-z0-9_-]{30,50}",
+        "category": "GOOGLE_API_KEY"
+      },
+      {
+        "pattern": "xai-[A-Za-z0-9_-]{20,200}",
+        "category": "XAI_API_KEY"
+      },
+      {
+        "pattern": "sk-ant-(?:api|admin)[A-Za-z0-9_-]{20,250}",
+        "category": "ANTHROPIC_API_KEY"
+      },
+      {
+        "pattern": "sk-or-v1-[A-Za-z0-9_-]{20,200}",
+        "category": "OPENROUTER_API_KEY"
+      },
+      {
+        "pattern": "sk_live_[A-Za-z0-9_-]{16,200}",
+        "category": "SK_LIVE_SECRET"
+      },
+      {
+        "pattern": "\"(?:accessToken|access_token|access)\"\\s*:\\s*\"[^\"\\r\\n]{16,}\"",
+        "flags": "i",
+        "category": "OAUTH_ACCESS_TOKEN"
+      },
+      {
+        "pattern": "\"(?:refreshToken|refresh_token|refresh)\"\\s*:\\s*\"[^\"\\r\\n]{16,}\"",
+        "flags": "i",
+        "category": "OAUTH_REFRESH_TOKEN"
+      },
+      {
+        "pattern": "(?:CLAUDE_CODE_OAUTH_TOKEN|ANTHROPIC_API_KEY|CLINE_API_KEY|XAI_API_KEY|OPENROUTER_API_KEY|OMNIROUTER_API_KEY|OMNIROUTE_API_KEY|OPENCODE_SERVER_PASSWORD|GEMINI_API_KEY|GOOGLE_API_KEY|NVIDIA_API_KEY|DEEPSEEK_API_KEY)\\s*[=:]\\s*[\"']?[^\\s\"']{8,}",
+        "flags": "i",
+        "category": "AI_CREDENTIAL_ENV"
+      },
+      {
+        "pattern": "\"(?:key|token)\"\\s*:\\s*\"[^\"\\r\\n]{16,}\"",
+        "flags": "i",
+        "category": "GENERIC_CREDENTIAL_FIELD"
+      },
+      {
+        "pattern": "(?:\\d{6}[- ]?){7}\\d{6}",
+        "category": "BITLOCKER_RECOVERY_PASSWORD"
+      }
+    ],
+    "builtin": [
+      "email",
+      "uuid",
+      "ipv4",
+      "mac"
+    ],
+    "exclude": [
+      "example.com",
+      "localhost",
+      "127.0.0.1",
+      "0.0.0.0"
+    ]
+  }
+}
