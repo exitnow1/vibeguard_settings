@@ -172,6 +172,18 @@
       {
         "pattern": "(?:\\d{6}[- ]?){7}\\d{6}",
         "category": "BITLOCKER_RECOVERY_PASSWORD"
+      },
+      {
+        "pattern": "(?:[0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}",
+        "category": "MAC_COLON_DASH"
+      },
+      {
+        "pattern": "(?:[0-9A-Fa-f]{4}\\.){2}[0-9A-Fa-f]{4}",
+        "category": "MAC_CISCO"
+      },
+      {
+        "pattern": "\\b[0-9A-Fa-f]{12}\\b",
+        "category": "MAC_BARE"
       }
     ],
     "builtin": [
